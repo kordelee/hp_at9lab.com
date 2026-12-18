@@ -61,12 +61,16 @@
 
 
 ### Main
-- 배경 이미지: assets/images/main_christmas_ (봄 시즌: assets/images/main_spring_)
+- 배경 이미지 (날짜에 따라 자동으로 바뀜)
+    - 11/1~12/25 크리스마스: assets/images/main_christmas_
+    - 12/26~2월 말 새해: assets/images/main_newyear_ / 인사: Happy New Year! / May the new year bring you joy, health, and lots of new ideas.
+    - 3~5월 봄: assets/images/main_spring_ (인사 문구는 임시)
+    - 6~10월: 미정 (이미지 준비 전까지 봄 이미지 임시 사용)
 - 시즌인사: 
     - We wish you a Merry Christmas ! and We wish Santa Claus brings us lots of presents.
     - 계절마다 바꿀 수 있게
 - AX
-- Rag System: Byeori
+- RAG: Byeori
 - Fashion/Beauty AI Service: StyleKai
 위의 4개의 주제가 함축적으로 나오도록
 
@@ -74,11 +78,15 @@
 ### AX
 - 배경 이미지: 분위기: 환호하는 사람들
 - 진단 → 컨설팅 → 구축 → 운영
-- 슬라이드 방식으로 표현
+- 아코디언 방식으로 표현: PC·태블릿은 세로 패널 4개를 가로로 나란히 두고 펼친 칸만 넓어짐, 모바일은 위아래로 쌓아 하나씩 펼침
 
 
-### Rag System: Byeori
+### RAG (서비스: Byeori)
+- 메뉴명: RAG
 - 배경 이미지: 분위기: 하드웨어 이미지들
+- 구성: 작은 라벨 "RAG" + 큰 제목 "RAG System" + 한 줄 설명(회사 문서를 근거로 정확한 답과 출처를 찾아 주는 AI 검색)
+- 아래에 서비스 카드로 "Byeori"를 크게 강조 (로고 없음 → 글자로 표기), "at9lab이 만든 RAG 서비스" 문구, 출시 배지, 채팅 예시 창에도 Byeori 이름 표기
+- 버튼: "Byeori 바로가기"
 - 누구를 위한 서비스인가: 사내 문서와 자료가 많은 기업
 - 무엇을 해 주나: 회사 문서를 바탕으로 질문에 정확한 답과 출처를 바로 찾아 줌
 - 상태/링크: 출시됨 / https://byeori.itworxlabs.com/
@@ -155,6 +163,16 @@
 
 ## 파일 저장 위치
 
+사이트 파일은 프로젝트 폴더 맨 위에 이렇게 둡니다.
+
+```
+index.html   홈페이지 (한 페이지)
+css/         style.css
+js/          script.js
+assets/      이미지, 로고 등
+docs/        prd.md
+```
+
 로고, 사진 같은 파일은 프로젝트 폴더의 `assets` 아래에 종류별로 넣어 주세요. 표에는 이 경로를 적으면 됩니다.
 
 ```
@@ -163,11 +181,49 @@ assets/
   icons/      작은 아이콘
   images/     메뉴별 배경 이미지 WebP (이름_가로_세로.webp)
   logo/       로고
-  ogimg/      링크 공유 시 보이는 미리보기 이미지 (1200x630, 예: ogimg_1200_630.png)
+  ogimg/      링크 공유 시 보이는 미리보기 이미지 (1200x630, 예: ogimg_1200_630.jpg)
   originals/  배경 이미지 원본 보관용, 사이트에는 쓰지 않음 (이름_original.확장자)
 ```
 
 - 흰 배경용과 어두운 배경용 로고가 따로 있으면 둘 다 `assets/logo/`에 넣어 주세요.
+
+## 공유 미리보기 (OG 태그)
+- 카카오톡, 페이스북 등에서 링크를 공유할 때 보이는 제목, 설명, 이미지
+- og:title: at9lab | AI로 일하는 방식을 바꾸는 AX 파트너
+- og:description: AX 컨설팅·구축, RAG 서비스 Byeori, 뷰티 AI 서비스 StyleKai
+- og:image: https://at9lab.com/assets/ogimg/ogimg_1200_630.jpg
+- og:url: https://at9lab.com/ / og:type: website / og:site_name: at9lab
+- 규칙
+  - 이미지 주소는 반드시 https://로 시작하는 전체 주소로 적기
+  - 공유 이미지는 1200x630, 300KB 안팎의 JPG
+    - JPG를 쓰는 이유: 사진이 들어간 이미지는 PNG로 저장하면 1.6MB처럼 커지지만, JPG는 눈으로 보기에 거의 같은 화질로 300KB 안팎까지 줄어듦. 이미지가 무거우면 카카오톡 등에서 미리보기가 늦게 뜨거나 아예 안 뜰 수 있음
+    - WebP를 쓰지 않는 이유: 일부 메신저와 SNS가 공유 미리보기에서 WebP를 제대로 지원하지 않음
+    - PNG가 나은 경우: 투명 배경이 필요하거나, 글자와 로고만 있는 단순한 그림
+  - 공유 이미지는 1장이면 충분함 (카카오톡, 페이스북, 링크드인, 슬랙이 각자 알맞게 잘라 씀)
+  - 카카오톡은 정사각형으로 잘라 보여 줄 때가 있으므로 로고와 글자는 이미지 가운데에 배치
+  - 수정한 뒤에도 예전 미리보기가 나오면 카카오 공유 디버거에서 캐시 초기화
+
+## 검색 노출 (SEO)
+
+> 1~5번은 반영 완료 (2026-12-18): index.html의 head, 루트의 robots.txt·sitemap.xml. 6~7번은 사이트 공개 후 진행.
+
+### 사이트 안에서 할 일 (Claude 작업)
+1. **기본 태그**: `index.html`의 `<head>`만 수정
+   - `<title>`과 `<meta name="description">` 정리
+   - 대표 주소를 알려 주는 canonical 태그: `<link rel="canonical" href="https://at9lab.com/">`
+2. **robots.txt**: 검색 로봇이 사이트를 읽어도 된다고 알려 주는 파일. sitemap 주소도 함께 적음
+3. **sitemap.xml**: 사이트의 페이지 목록. 지금은 한 페이지라 `https://at9lab.com/` 하나만 들어감
+4. **구조화 데이터**: `<head>`에 JSON-LD `Organization` 형식으로 회사 정보를 적어 검색엔진이 알아보게 함 (구글 검색 결과에 로고가 나오는 데 도움)
+   - `name`: at9lab Inc.
+   - `url`: https://at9lab.com/
+   - `logo`: https://at9lab.com/assets/logo/logo.png
+   - `email`: we0at9lab@gmail.com
+   - `sameAs`: 회사 SNS나 블로그 주소 목록 (TODO: 있으면 적어 주세요)
+5. **인증 태그 자리**: 6, 7번에서 받는 확인 코드를 넣을 `<meta>` 자리를 `<head>`에 마련
+
+### 사이트 공개 후 할 일 (Tony님 직접)
+6. **구글 서치 콘솔**: 사이트 등록 → 소유 확인(5번 자리에 코드 입력) → sitemap.xml 제출
+7. **네이버 서치어드바이저**: 사이트 등록 → 확인 코드 입력 → sitemap.xml과 robots.txt 제출
 
 ## 메모와 결정 사항
 
