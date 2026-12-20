@@ -191,8 +191,8 @@ assets/
 - 카카오톡, 페이스북 등에서 링크를 공유할 때 보이는 제목, 설명, 이미지
 - og:title: at9lab | AI로 일하는 방식을 바꾸는 AX 파트너
 - og:description: AX 컨설팅·구축, RAG 서비스 Byeori, 뷰티 AI 서비스 StyleKai
-- og:image: https://at9lab.com/assets/ogimg/ogimg_1200_630.jpg
-- og:url: https://at9lab.com/ / og:type: website / og:site_name: at9lab
+- og:image: https://www.at9lab.com/assets/ogimg/ogimg_1200_630.jpg
+- og:url: https://www.at9lab.com/ / og:type: website / og:site_name: at9lab
 - 규칙
   - 이미지 주소는 반드시 https://로 시작하는 전체 주소로 적기
   - 공유 이미지는 1200x630, 300KB 안팎의 JPG
@@ -210,13 +210,13 @@ assets/
 ### 사이트 안에서 할 일 (Claude 작업)
 1. **기본 태그**: `index.html`의 `<head>`만 수정
    - `<title>`과 `<meta name="description">` 정리
-   - 대표 주소를 알려 주는 canonical 태그: `<link rel="canonical" href="https://at9lab.com/">`
+   - 대표 주소를 알려 주는 canonical 태그: `<link rel="canonical" href="https://www.at9lab.com/">`
 2. **robots.txt**: 검색 로봇이 사이트를 읽어도 된다고 알려 주는 파일. sitemap 주소도 함께 적음
-3. **sitemap.xml**: 사이트의 페이지 목록. 지금은 한 페이지라 `https://at9lab.com/` 하나만 들어감
+3. **sitemap.xml**: 사이트의 페이지 목록. 지금은 한 페이지라 `https://www.at9lab.com/` 하나만 들어감
 4. **구조화 데이터**: `<head>`에 JSON-LD `Organization` 형식으로 회사 정보를 적어 검색엔진이 알아보게 함 (구글 검색 결과에 로고가 나오는 데 도움)
    - `name`: at9lab Inc.
-   - `url`: https://at9lab.com/
-   - `logo`: https://at9lab.com/assets/logo/logo.png
+   - `url`: https://www.at9lab.com/
+   - `logo`: https://www.at9lab.com/assets/logo/logo.png
    - `email`: we0at9lab@gmail.com
    - `sameAs`: 회사 SNS나 블로그 주소 목록 (TODO: 있으면 적어 주세요)
 5. **인증 태그 자리**: 6, 7번에서 받는 확인 코드를 넣을 `<meta>` 자리를 `<head>`에 마련
