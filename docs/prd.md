@@ -188,6 +188,9 @@ assets/
 - 흰 배경용과 어두운 배경용 로고가 따로 있으면 둘 다 `assets/logo/`에 넣어 주세요.
 
 ## 공유 미리보기 (OG 태그)
+
+> 반영 완료: `index.html`의 `<head>`에 아래 OG 태그 적용, 공유 이미지는 `assets/ogimg/ogimg_1200_630.jpg`. 주소는 대표 주소(www) 기준.
+
 - 카카오톡, 페이스북 등에서 링크를 공유할 때 보이는 제목, 설명, 이미지
 - og:title: at9lab | AI로 일하는 방식을 바꾸는 AX 파트너
 - og:description: AX 컨설팅·구축, RAG 서비스 Byeori, 뷰티 AI 서비스 StyleKai
@@ -205,7 +208,7 @@ assets/
 
 ## 검색 노출 (SEO)
 
-> 1~5번은 반영 완료 (2026-12-18): index.html의 head, 루트의 robots.txt·sitemap.xml. 6~7번은 사이트 공개 후 진행.
+> 1~5번은 반영 완료 (2026-12-18): index.html의 head, 루트의 robots.txt·sitemap.xml. 6~7번도 완료 (2026-12-20), 아래 "등록 현황" 참고.
 
 ### 사이트 안에서 할 일 (Claude 작업)
 1. **기본 태그**: `index.html`의 `<head>`만 수정
@@ -220,10 +223,34 @@ assets/
    - `email`: we0at9lab@gmail.com
    - `sameAs`: 회사 SNS나 블로그 주소 목록 (TODO: 있으면 적어 주세요)
 5. **인증 태그 자리**: 6, 7번에서 받는 확인 코드를 넣을 `<meta>` 자리를 `<head>`에 마련
+   - 네이버: `<meta name="naver-site-verification" content="3ddd026dcdbedb404c5b0f5bd8e0d5c61cd8358f" />` 적용됨 (지우면 소유확인이 풀림)
+   - 구글: DNS로 확인했으므로 `google-site-verification` 자리는 주석 그대로 둠
 
 ### 사이트 공개 후 할 일 (Tony님 직접)
-6. **구글 서치 콘솔**: 사이트 등록 → 소유 확인(5번 자리에 코드 입력) → sitemap.xml 제출
-7. **네이버 서치어드바이저**: 사이트 등록 → 확인 코드 입력 → sitemap.xml과 robots.txt 제출
+6. **구글 서치 콘솔**: 사이트 등록 → 소유 확인 → sitemap.xml 제출 (완료)
+7. **네이버 서치어드바이저**: 사이트 등록 → 확인 코드 입력 → sitemap.xml 제출 (완료)
+
+### 대표 주소
+- 대표 주소는 **https://www.at9lab.com/** (2026-12-20 확정)
+- 루트의 `CNAME` 파일이 `www.at9lab.com`이라 GitHub Pages가 `https://at9lab.com/`을 www 주소로 자동 이동시킴
+- canonical, og:url, og:image, 구조화 데이터(url, logo), sitemap.xml, robots.txt의 주소는 모두 www 기준으로 적기
+
+### 등록 현황 (2026-12-20)
+
+| 서비스 | 등록한 사이트 | 소유 확인 방법 | 사이트맵 |
+| --- | --- | --- | --- |
+| 구글 서치 콘솔 | 도메인 속성 `at9lab.com` (www 포함 전체) | 닷홈(dothome.co.kr) DNS의 TXT 레코드 | `https://www.at9lab.com/sitemap.xml` 제출, 상태 "성공" |
+| 네이버 서치어드바이저 | `https://www.at9lab.com` | `index.html`의 naver-site-verification 메타 태그 | `https://www.at9lab.com/sitemap.xml` 제출 |
+
+- 구글 DNS TXT 레코드 값: `google-site-verification=tjEkWT8kRTRMD_7kMFvemhf1dZilcsdudBIX8r8JOhM`
+  - 닷홈에서는 값을 큰따옴표로 감싸서 입력해야 함
+  - 이 레코드를 지우면 구글 소유확인이 풀리므로 삭제하지 말 것
+- 구글에 예전 주소(`https://at9lab.com/sitemap.xml`)가 남아 있어도 문제없음. 정리하려면 사이트맵 줄을 눌러 상세 화면 오른쪽 위 ⋮ → 사이트맵 삭제
+- 검색 결과에 반영되기까지 구글, 네이버 모두 며칠에서 몇 주 걸림
+
+### 다음에 해 볼 것 (선택)
+- 구글 비즈니스 프로필 등록 (구글 지도, 검색 오른쪽 회사 정보 칸)
+- 구조화 데이터 `sameAs`에 회사 SNS, 블로그 주소 추가
 
 ## 메모와 결정 사항
 
@@ -233,3 +260,6 @@ assets/
 | --- | --- |
 | 2026-12-17 | Contact 정보는 at9lab Inc. / we0at9lab@gmail.com으로 확정 |
 | 2026-12-17 | 브랜드 색상은 로고 색에서 뽑아 적용 (draft/ 시안) |
+| 2026-12-20 | 구글 서치 콘솔: 도메인 속성 at9lab.com을 DNS TXT로 소유확인, 사이트맵 제출 |
+| 2026-12-20 | 네이버 서치어드바이저: https://www.at9lab.com을 메타 태그로 소유확인, 사이트맵 제출 |
+| 2026-12-20 | 대표 주소를 https://www.at9lab.com/으로 통일 (CNAME, canonical, OG, sitemap, robots.txt) |
